@@ -412,6 +412,32 @@
                     { label: "Financial Assistance", val: "40%", sub: "Student Beneficiaries", icon: "fa-users", color: "text-amber-300" }
                 ]
             },
+            library: {
+                name: "Dr. Raziuddin Siddiqui Memorial Library",
+                subtitle: "Central Library • Quaid-i-Azam University",
+                keyMetrics: [
+                    { label: "Covered Area", val: "102,500", sub: "sq. ft. • 4 Storeys", icon: "fa-building", color: "text-amber-400" },
+                    { label: "Books Collection", val: "265,000", sub: "Printed Volumes", icon: "fa-book", color: "text-sky-400" },
+                    { label: "QAU Repository", val: "28,000", sub: "E-Theses & Theses", icon: "fa-file-lines", color: "text-emerald-400" },
+                    { label: "Daily Users", val: "5,000–6,000", sub: "Active Visitors", icon: "fa-users", color: "text-rose-400" }
+                ],
+                collections: [
+                    { label: "Journals", val: "30,000 Volumes", icon: "fa-newspaper", color: "text-sky-400" },
+                    { label: "Theses", val: "28,000 Copies", icon: "fa-graduation-cap", color: "text-amber-400" },
+                    { label: "Rare & Special", val: "30,000 Books & Manuscripts", icon: "fa-scroll", color: "text-emerald-400" },
+                    { label: "Research Repository", val: "28,000 QAU E-Theses", icon: "fa-database", color: "text-teal-400" }
+                ],
+                facilities: [
+                    { label: "Building", val: "Four-storey central library building", icon: "fa-layer-group" },
+                    { label: "Climate Control", val: "Ground & 1st floors centrally air-conditioned", icon: "fa-snowflake" },
+                    { label: "Working Days", val: "Monday–Saturday (7 days during exams)", icon: "fa-calendar-days" },
+                    { label: "Library Timing", val: "8:00 AM–9:00 AM (Exams: 8:00 AM–10:00 PM)", icon: "fa-clock" }
+                ],
+                databases: [
+                    "Springer", "Taylor & Francis", "Wiley", "ACM", "ACS",
+                    "AIP", "IEEE", "IOP", "JSTOR", "ScienceDirect", "Web of Science"
+                ]
+            },
             faculties: [
                 {
                     key: "natural",
@@ -977,23 +1003,84 @@
         }
 
         function renderSlideLibrary() {
+            const lib = presentationData.library;
             return `
-                <div class="max-w-5xl mx-auto w-full space-y-4 sm:space-y-5">
-                    <div class="glass-card-dark p-4 sm:p-6 rounded-2xl border-l-4 border-l-amber-400 max-w-2xl">
-                        <span class="text-amber-400 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest">Central Knowledge Repository</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Dr. Raziuddin Siddiqui Central Library</h2>
-                        <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed">
-                            Housing over 250,000 volumes, full digital repository access via HEC PERN high-speed connectivity, and quiet reading lounges.
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-4">
-                            <div class="glass-badge p-2.5 rounded-xl text-xs flex items-center gap-2">
-                                <i class="fa-solid fa-book-open text-amber-400"></i>
-                                <span>250,000+ Printed Volumes</span>
+                <div class="max-w-6xl mx-auto w-full space-y-3 sm:space-y-4">
+                    <!-- Header Banner -->
+                    <div class="glass-card-dark p-4 sm:p-5 rounded-2xl border-l-4 border-l-amber-400 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-amber-400 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest">${lib.subtitle}</span>
+                            <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-white mt-0.5">${lib.name}</h2>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold shrink-0">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>HEC Digital Library Enabled</span>
+                        </div>
+                    </div>
+
+                    <!-- Primary Metrics Row -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+                        ${lib.keyMetrics.map(m => `
+                            <div class="glass-card-dark p-3 sm:p-4 rounded-xl border border-white/15">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-300">${m.label}</span>
+                                    <i class="fa-solid ${m.icon} ${m.color} text-sm sm:text-base"></i>
+                                </div>
+                                <div class="text-xl sm:text-2xl font-black font-mono text-white leading-tight">${m.val}</div>
+                                <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">${m.sub}</div>
                             </div>
-                            <div class="glass-badge p-2.5 rounded-xl text-xs flex items-center gap-2">
-                                <i class="fa-solid fa-wifi text-sky-400"></i>
-                                <span>PERN High-Speed Wi-Fi</span>
+                        `).join('')}
+                    </div>
+
+                    <!-- Collections & Facilities Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+                        <div class="lg:col-span-6 glass-card-dark p-3.5 sm:p-4 rounded-2xl space-y-2.5">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-books"></i> Collections &amp; Research Resources
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${lib.collections.map(c => `
+                                    <div class="bg-slate-900/80 border border-white/10 p-2.5 rounded-xl flex items-center gap-2.5">
+                                        <i class="fa-solid ${c.icon} ${c.color} text-sm shrink-0"></i>
+                                        <div class="min-w-0">
+                                            <div class="text-[11px] font-bold text-white truncate">${c.label}</div>
+                                            <div class="text-[10px] text-slate-300 truncate">${c.val}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
                             </div>
+                        </div>
+
+                        <div class="lg:col-span-6 glass-card-dark p-3.5 sm:p-4 rounded-2xl space-y-2.5">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+                                <i class="fa-solid fa-door-open"></i> Facilities &amp; Access
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${lib.facilities.map(f => `
+                                    <div class="bg-slate-900/80 border border-white/10 p-2.5 rounded-xl flex items-start gap-2.5">
+                                        <i class="fa-solid ${f.icon} text-amber-400 text-sm mt-0.5 shrink-0"></i>
+                                        <div class="min-w-0">
+                                            <div class="text-[11px] font-bold text-white">${f.label}</div>
+                                            <div class="text-[10px] text-slate-300 leading-snug">${f.val}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- International Databases -->
+                    <div class="glass-card-dark p-3.5 sm:p-4 rounded-2xl">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-server"></i> International Databases (HEC Digital Library)
+                            </h3>
+                            <span class="text-[10px] text-slate-400 font-mono">11 subscribed platforms</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            ${lib.databases.map(db => `
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-white/15 text-[11px] font-semibold text-slate-100">${db}</span>
+                            `).join('')}
                         </div>
                     </div>
                 </div>
